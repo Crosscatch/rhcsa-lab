@@ -1,0 +1,41 @@
+id: Q11
+title: Collect the reviewer files
+topic: File management
+server: servera
+points: 10
+description: Collect files owned by reviewer from /opt/field/catalog and provide two alternate
+  names for the north file.
+hint: Use inode identity to distinguish hard links from symbolic links.
+subtasks:
+- description: Copy only the matching regular files to /srv/collection using their original
+    basenames.
+  points: 4
+  check: find_copy
+  parameters:
+    args:
+    - /srv/collection
+    expected: complete
+  persistent: true
+  id: Q11.1
+- description: Make /srv/north-hard a hard link to /srv/collection/north.
+  points: 3
+  check: link_type
+  parameters:
+    args:
+    - hard
+    - /srv/north-hard
+    - /srv/collection/north
+    expected: linked
+  persistent: true
+  id: Q11.2
+- description: Make /srv/north-current a symbolic link resolving to /srv/collection/north.
+  points: 3
+  check: link_type
+  parameters:
+    args:
+    - symbolic
+    - /srv/north-current
+    - /srv/collection/north
+    expected: linked
+  persistent: true
+  id: Q11.3

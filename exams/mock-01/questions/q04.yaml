@@ -1,0 +1,48 @@
+id: Q04
+title: Share the editorial desk
+topic: Access control
+server: servera
+points: 10
+description: Editors need a shared desk with inherited group ownership. Reviewers may read
+  the desk. Observers must have no access.
+hint: Inspect directory mode, default group inheritance and effective ACL entries.
+subtasks:
+- description: Create /srv/desk as root:editors.
+  points: 2
+  check: directory_owner
+  parameters:
+    path: /srv/desk
+    owner: root
+    group: editors
+  persistent: true
+  id: Q04.1
+- description: Use mode 3770, including setgid and sticky bits.
+  points: 3
+  check: directory_mode
+  parameters:
+    path: /srv/desk
+    mode: '3770'
+  persistent: true
+  id: Q04.2
+- description: Give reviewer a named access ACL of r-x.
+  points: 3
+  check: acl_entry
+  parameters:
+    args:
+    - /srv/desk
+    - reviewer
+    - r-x
+    expected: present
+  persistent: true
+  id: Q04.3
+- description: Give observer a named access ACL of --- .
+  points: 2
+  check: acl_entry
+  parameters:
+    args:
+    - /srv/desk
+    - observer
+    - '---'
+    expected: present
+  persistent: true
+  id: Q04.4

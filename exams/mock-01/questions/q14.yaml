@@ -1,0 +1,38 @@
+id: Q14
+title: Maintain the offline RPM source
+topic: Software
+server: servera
+points: 10
+description: The site retains a signed RPM in /opt/field/rpms with repository metadata. Use
+  it for local DNF maintenance.
+hint: Query just the configured repository and inspect installed RPMs.
+subtasks:
+- description: Configure a DNF repository with ID field-rpms pointing to /opt/field/rpms so
+    tree is available.
+  points: 4
+  check: repo_package
+  parameters:
+    args:
+    - field-rpms
+    - tree
+    expected: tree
+  persistent: true
+  id: Q14.1
+- description: Install the tree RPM.
+  points: 3
+  check: rpm_installed
+  parameters:
+    args:
+    - tree
+    expected: installed
+  persistent: true
+  id: Q14.2
+- description: Remove the initially installed dos2unix package.
+  points: 3
+  check: rpm_installed
+  parameters:
+    args:
+    - dos2unix
+    expected: absent
+  persistent: true
+  id: Q14.3

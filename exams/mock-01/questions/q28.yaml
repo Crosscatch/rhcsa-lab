@@ -1,0 +1,35 @@
+id: Q28
+title: Tune the collection worker
+topic: System performance
+server: servera
+points: 10
+description: Two resource-limited sleep processes stand in for field jobs. Alter the running
+  processes without changing the worker unit files.
+hint: Identify service main PIDs and inspect the active tuned profile.
+subtasks:
+- description: Set the running MainPID of field-worker.service to niceness 12.
+  points: 3
+  check: nice
+  parameters:
+    args:
+    - field-worker.service
+    expected: '12'
+  persistent: false
+  id: Q28.1
+- description: Send a termination signal to the running field-stop.service process.
+  points: 3
+  check: process_stopped
+  parameters:
+    args:
+    - field-stop.service
+    expected: stopped
+  persistent: false
+  id: Q28.2
+- description: Activate the powersave tuned profile and retain it after reboot.
+  points: 4
+  check: tuned_profile
+  parameters:
+    args: []
+    expected: powersave
+  persistent: true
+  id: Q28.3

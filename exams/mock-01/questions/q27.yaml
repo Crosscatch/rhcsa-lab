@@ -1,0 +1,38 @@
+id: Q27
+title: Retain the dispatch journal
+topic: Logging and time
+server: servera
+points: 10
+description: Retain logs across reboots, collect the dispatch event and synchronize the workstation
+  with the internal time server.
+hint: Check both the on-disk journal and the active chrony source.
+subtasks:
+- description: Configure persistent journald storage and flush entries to disk.
+  points: 3
+  check: journal_store
+  parameters:
+    args: []
+    expected: persistent
+  persistent: true
+  id: Q27.1
+- description: Export only field-dispatch journal entries to /var/tmp/dispatch.journal, including
+    shipment 451 ready.
+  points: 3
+  check: journal_export
+  parameters:
+    args:
+    - /var/tmp/dispatch.journal
+    expected: found
+  persistent: true
+  id: Q27.2
+- description: Use timezone Europe/Istanbul and configure ServerB as an active chrony source.
+  points: 4
+  check: time_settings
+  parameters:
+    args:
+    - '@serverb'
+    expected: 'Europe/Istanbul
+
+      source'
+  persistent: true
+  id: Q27.3

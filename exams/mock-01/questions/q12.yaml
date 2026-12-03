@@ -1,0 +1,30 @@
+id: Q12
+title: Validate a dispatch tag
+topic: Scripting
+server: servera
+points: 10
+description: Write an executable Bash command available to unprivileged accounts. End every
+  specified message with a newline.
+hint: Test empty, extra and valid positional arguments.
+subtasks:
+- description: Given one nonempty argument print tag= followed by that argument on stdout.
+    Exit zero with empty stderr.
+  points: 5
+  check: script_cases
+  parameters:
+    args:
+    - /usr/local/bin/field-tag
+    - '[[["west"], 0, "tag=west\n", ""], [["north gate"], 0, "tag=north gate\n", ""]]'
+    expected: all cases passed
+  persistent: false
+  id: Q12.1
+- description: For zero, extra or empty arguments print usage on stderr only and exit 64.
+  points: 5
+  check: script_cases
+  parameters:
+    args:
+    - /usr/local/bin/field-tag
+    - '[[[], 64, "", "usage\n"], [["x", "y"], 64, "", "usage\n"], [[""], 64, "", "usage\n"]]'
+    expected: all cases passed
+  persistent: false
+  id: Q12.2

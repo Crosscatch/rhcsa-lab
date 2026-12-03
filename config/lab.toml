@@ -1,0 +1,15 @@
+[network]
+name = "rhcsa-lab"
+subnet = "192.168.100.0/24"
+
+[servera]
+address_offset = 10
+vcpus = 2
+memory_mib = 3072
+disks_gib = [20, 5, 5, 2]
+
+[serverb]
+address_offset = 20
+vcpus = 2
+memory_mib = 2048
+disks_gib = [20, 5]

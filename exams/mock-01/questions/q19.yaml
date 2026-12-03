@@ -1,0 +1,41 @@
+id: Q19
+title: Prepare a transport filesystem
+topic: Storage
+server: servera
+points: 10
+description: Use the spare /dev/vdb disk on ServerA for a field data exchange. Other virtual
+  disks serve separate purposes.
+hint: Use a stable filesystem identifier and an actual mount.
+subtasks:
+- description: Create GPT on /dev/vdb with a 1024 MiB first partition.
+  points: 3
+  check: partition
+  parameters:
+    args:
+    - /dev/vdb
+    - /dev/vdb1
+    expected: 'gpt
+
+      1024'
+  persistent: true
+  id: Q19.1
+- description: Create ext4 on that partition and mount it at /srv/transport.
+  points: 4
+  check: fs_mount
+  parameters:
+    args:
+    - /srv/transport
+    - ext4
+    - /dev/vdb1
+    expected: mounted
+  persistent: true
+  id: Q19.2
+- description: Configure /srv/transport in fstab using its filesystem UUID or label.
+  points: 3
+  check: fstab_stable
+  parameters:
+    args:
+    - /srv/transport
+    expected: stable
+  persistent: true
+  id: Q19.3

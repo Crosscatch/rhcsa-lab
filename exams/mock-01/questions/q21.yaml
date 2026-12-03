@@ -1,0 +1,39 @@
+id: Q21
+title: Expand the retained survey
+topic: Storage
+server: serverb
+points: 10
+description: ServerB already has a mounted 512 MiB XFS logical volume at /srv/retained. Grow
+  it in place.
+hint: Measure the block device and filesystem separately.
+subtasks:
+- description: Extend /dev/surveyvg/retained to 1024 MiB within 4 MiB.
+  points: 4
+  check: lv_capacity
+  parameters:
+    args:
+    - /dev/surveyvg/retained
+    - '1024'
+    expected: within tolerance
+  persistent: true
+  id: Q21.1
+- description: Grow its mounted filesystem to at least 940 MiB of reported capacity.
+  points: 3
+  check: filesystem_capacity
+  parameters:
+    args:
+    - /srv/retained
+    - '940'
+    expected: sufficient
+  persistent: true
+  id: Q21.2
+- description: Preserve /srv/retained/original with its original line retain this survey.
+  points: 3
+  check: file_content
+  parameters:
+    path: /srv/retained/original
+    text: retain this survey
+  persistent: true
+  dependencies:
+  - Q21.1
+  id: Q21.3

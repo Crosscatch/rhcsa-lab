@@ -1,0 +1,46 @@
+id: Q18
+title: Move the status publication
+topic: SELinux
+server: servera
+points: 10
+description: A separate Apache virtual host should serve a field status file from /srv/fieldweb
+  on port 80. Publishers also need policy permission to serve user content.
+hint: Use the same file type for the current file and its persistent default.
+subtasks:
+- description: Configure a persistent httpd_sys_content_t default for /srv/fieldweb/status.
+  points: 3
+  check: selinux_default
+  parameters:
+    path: /srv/fieldweb/status
+    label: httpd_sys_content_t
+  persistent: true
+  id: Q18.1
+- description: Apply that type to the actual status file.
+  points: 2
+  check: selinux_context
+  parameters:
+    path: /srv/fieldweb/status
+    label: httpd_sys_content_t
+  persistent: true
+  id: Q18.2
+- description: Enable the persistent httpd_read_user_content Boolean.
+  points: 2
+  check: selinux_boolean
+  parameters:
+    args:
+    - httpd_read_user_content
+    expected: 'on'
+  persistent: true
+  id: Q18.3
+- description: Configure the port-80 document root to serve /status containing online from
+    the new location.
+  points: 3
+  check: http_read
+  parameters:
+    args:
+    - 127.0.0.1
+    - '80'
+    - status
+    expected: online
+  persistent: true
+  id: Q18.4

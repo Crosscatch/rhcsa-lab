@@ -1,0 +1,45 @@
+id: Q01
+title: Onboard a field analyst
+topic: Identity
+server: servera
+points: 10
+description: The dispatch application records file owners numerically. Assign the analyst
+  a permanent identity and an initial login.
+hint: Check both the passwd entry and supplementary groups.
+subtasks:
+- description: Create dispatch with GID 4200.
+  points: 2
+  check: group
+  parameters:
+    group: dispatch
+    gid: 4200
+  persistent: true
+  id: Q01.1
+- description: Create analyst with UID 4210, login shell /bin/bash and home /home/analyst.
+  points: 3
+  check: account
+  parameters:
+    user: analyst
+    uid: 4210
+    shell: /bin/bash
+    home: /home/analyst
+  persistent: true
+  id: Q01.2
+- description: Give analyst membership in dispatch.
+  points: 2
+  check: membership
+  parameters:
+    user: analyst
+    group: dispatch
+  persistent: true
+  id: Q01.3
+- description: Set the local analyst password to SurveyReady42!.
+  points: 3
+  check: password_matches
+  parameters:
+    args:
+    - analyst
+    - SurveyReady42!
+    expected: verified
+  persistent: true
+  id: Q01.4

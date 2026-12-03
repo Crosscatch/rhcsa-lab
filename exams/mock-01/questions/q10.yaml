@@ -1,0 +1,41 @@
+id: Q10
+title: Prepare handover archives
+topic: File management
+server: servera
+points: 10
+description: Prepare two independently readable compressed handovers of /opt/field/source.
+  Store files at the archive root.
+hint: Inspect file members as well as the outer compression format.
+subtasks:
+- description: Create /var/tmp/field.tar.gz as a gzip tar archive of both source files.
+  points: 3
+  check: archive_entries
+  parameters:
+    args:
+    - /var/tmp/field.tar.gz
+    - gz
+    - /opt/field/source
+    expected: complete
+  persistent: true
+  id: Q10.1
+- description: Create /var/tmp/field.tar.bz2 as a bzip2 tar archive of both source files.
+  points: 3
+  check: archive_entries
+  parameters:
+    args:
+    - /var/tmp/field.tar.bz2
+    - bz2
+    - /opt/field/source
+    expected: complete
+  persistent: true
+  id: Q10.2
+- description: Extract the original files to /srv/restored with identical contents.
+  points: 4
+  check: tree_copy
+  parameters:
+    args:
+    - /opt/field/source
+    - /srv/restored
+    expected: identical
+  persistent: true
+  id: Q10.3

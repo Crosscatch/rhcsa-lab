@@ -1,0 +1,30 @@
+id: Q05
+title: Delegate operational access
+topic: Access control
+server: servera
+points: 10
+description: The editorial team has an on-call administrator. A separate helper should only
+  inspect SSH service availability.
+hint: Check the policy as each target identity.
+subtasks:
+- description: Allow the editors group to administer the system using sudo. Add reviewer to
+    editors.
+  points: 5
+  check: sudo_group
+  parameters:
+    args:
+    - reviewer
+    - editors
+    expected: authorized
+  persistent: true
+  id: Q05.1
+- description: Permit helper to run only /usr/bin/systemctl is-active sshd through sudo without
+    a password. Keep sudoers syntactically valid.
+  points: 5
+  check: sudo_limited
+  parameters:
+    args:
+    - helper
+    expected: restricted
+  persistent: true
+  id: Q05.2

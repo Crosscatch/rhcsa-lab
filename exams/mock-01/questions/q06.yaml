@@ -1,0 +1,30 @@
+id: Q06
+title: Establish courier authentication
+topic: Remote access
+server: servera
+points: 10
+description: The courier account exists on both servers. Its transfers must run unattended
+  without permitting password or root SSH sessions on ServerB.
+hint: Compare effective daemon policy with a real batch authentication attempt.
+subtasks:
+- description: Enable key-based login from courier on ServerA to courier on ServerB with no
+    interactive prompts.
+  points: 6
+  check: ssh_login
+  parameters:
+    args:
+    - courier
+    - serverb.lab.local
+    expected: courier
+  persistent: true
+  id: Q06.1
+- description: On ServerB disable effective SSH password authentication and root login.
+  points: 4
+  check: ssh_policy
+  parameters:
+    args:
+    - courier
+    expected: no no
+  persistent: true
+  server: serverb
+  id: Q06.2

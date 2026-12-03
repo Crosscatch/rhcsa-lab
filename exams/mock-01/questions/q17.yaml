@@ -1,0 +1,42 @@
+id: Q17
+title: Open the dispatch listener
+topic: SELinux
+server: servera
+points: 10
+description: Publish a health endpoint from ServerA. The monitoring client is ServerB and
+  must be able to reach the listener after reboot.
+hint: Check the SELinux TCP port type, the active firewalld zone and the HTTP response.
+subtasks:
+- description: Assign TCP port 18888 to http_port_t.
+  points: 3
+  check: selinux_port
+  parameters:
+    args:
+    - '18888'
+    expected: http_port_t
+  persistent: true
+  id: Q17.1
+- description: Permit 18888/tcp in the public zone both now and permanently.
+  points: 3
+  check: firewall_rule
+  parameters:
+    args:
+    - public
+    - port
+    - 18888/tcp
+    expected: permitted
+  persistent: true
+  id: Q17.2
+- description: Configure Apache to serve /health containing dispatch ready on ServerA port
+    18888, accessible from ServerB.
+  points: 4
+  check: http_read
+  parameters:
+    args:
+    - servera.lab.local
+    - '18888'
+    - health
+    expected: dispatch ready
+  persistent: true
+  server: serverb
+  id: Q17.3

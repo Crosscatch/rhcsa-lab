@@ -1,0 +1,35 @@
+id: Q02
+title: Set the reserve account policy
+topic: Identity
+server: servera
+points: 10
+description: The reserve operator needs a time-limited account. New local users should inherit
+  a defined rotation policy.
+hint: Inspect shadow aging separately from defaults used for new users.
+subtasks:
+- description: For reserve use minimum age 2 days, maximum 45 days, warning 8 days and account
+    expiration on 2035-06-30.
+  points: 4
+  check: shadow_aging
+  parameters:
+    args:
+    - reserve
+    expected: 2 45 8 23921
+  persistent: true
+  id: Q02.1
+- description: Set default minimum and maximum password ages to 2 and 60 days in login.defs.
+  points: 3
+  check: login_defaults
+  parameters:
+    args: []
+    expected: 2 60
+  persistent: true
+  id: Q02.2
+- description: Configure the effective pwquality minimum length to 15.
+  points: 3
+  check: password_quality
+  parameters:
+    args: []
+    expected: '15'
+  persistent: true
+  id: Q02.3

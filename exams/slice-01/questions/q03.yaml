@@ -1,0 +1,27 @@
+id: Q03
+title: Protect the dispatch inbox
+topic: Permissions
+server: servera
+description: The operations team collects handover files in a directory reserved for
+  system administrators.
+hint: Inspect the directory itself and its numeric mode.
+points: 10
+subtasks:
+- id: Q03.1
+  description: Create /srv/handover as a directory owned by root and group wheel.
+  points: 5
+  check: directory_owner
+  parameters:
+    path: /srv/handover
+    owner: root
+    group: wheel
+  persistent: true
+- id: Q03.2
+  description: Grant the owner and group full access to /srv/handover, with no access
+    for others. Use mode 0770.
+  points: 5
+  check: directory_mode
+  parameters:
+    path: /srv/handover
+    mode: '0770'
+  persistent: true

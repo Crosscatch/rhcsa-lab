@@ -1,0 +1,30 @@
+id: Q20
+title: Provision the records volume
+topic: Storage
+server: servera
+description: Dispatch needs independent block storage for its records. The additional
+  /dev/vdc disk is blank.
+hint: Compare the block device backing the mount with the logical volume.
+points: 10
+subtasks:
+- id: Q20.1
+  description: Use /dev/vdc as a whole-disk PV in volume group dispatchvg. Create
+    a 512 MiB logical volume named records (4 MiB tolerance).
+  points: 5
+  check: volume
+  parameters:
+    vg: dispatchvg
+    lv: records
+    mib: 512
+    device: /dev/vdc
+  persistent: true
+- id: Q20.2
+  description: Format the records LV with XFS and mount it at /srv/records. Keep it
+    mounted after reboot.
+  points: 5
+  check: mount
+  parameters:
+    path: /srv/records
+    source: /dev/dispatchvg/records
+    fstype: xfs
+  persistent: true

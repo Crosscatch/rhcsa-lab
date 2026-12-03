@@ -1,0 +1,26 @@
+id: Q22
+title: Add emergency swap
+topic: Storage
+server: servera
+points: 10
+description: Reserve the dedicated whole /dev/vdd disk on ServerA for additional swap.
+hint: Inspect the device signature and active swap list after boot.
+subtasks:
+- description: Format the whole /dev/vdd device as swap with label field-swap.
+  points: 4
+  check: swap_signature
+  parameters:
+    args:
+    - /dev/vdd
+    expected: swap field-swap
+  persistent: true
+  id: Q22.1
+- description: Activate that device as swap and make it survive reboot.
+  points: 6
+  check: swap_on
+  parameters:
+    args:
+    - /dev/vdd
+    expected: active
+  persistent: true
+  id: Q22.2

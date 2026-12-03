@@ -1,0 +1,30 @@
+id: Q08
+title: Filter dispatch events
+topic: Text processing
+server: servera
+points: 10
+description: The event feed includes malformed records. Publish two distinct extracts in original
+  line order.
+hint: Anchor the severity and match a three-digit status.
+reset_outputs: [/var/tmp/alerts, /var/tmp/transitions]
+subtasks:
+- description: From /opt/field/logs/events save ALERT records with a three-digit code to /var/tmp/alerts.
+  points: 5
+  check: file_content
+  parameters:
+    path: /var/tmp/alerts
+    text: 'ALERT 410 overdue
+
+      ALERT 510 closed'
+  persistent: true
+  id: Q08.1
+- description: Save whole records ending with opened or closed to /var/tmp/transitions.
+  points: 5
+  check: file_content
+  parameters:
+    path: /var/tmp/transitions
+    text: 'INFO 201 opened
+
+      ALERT 510 closed'
+  persistent: true
+  id: Q08.2

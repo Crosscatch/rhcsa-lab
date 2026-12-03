@@ -1,0 +1,36 @@
+id: Q25
+title: Set the installation target
+topic: Services
+server: servera
+points: 10
+description: The operations console should start in text administration mode. Provide a dedicated
+  boot-time readiness service.
+hint: Check the default target, service enablement and its runtime marker.
+subtasks:
+- description: Make multi-user.target the default boot target.
+  points: 3
+  check: system_target
+  parameters:
+    args: []
+    expected: multi-user.target
+  persistent: true
+  id: Q25.1
+- description: Create field-ready.service and make it active and enabled at boot.
+  points: 4
+  check: unit_state
+  parameters:
+    args:
+    - field-ready.service
+    expected: 'active
+
+      enabled'
+  persistent: true
+  id: Q25.2
+- description: Have the service write ready to /run/field-ready during each boot.
+  points: 3
+  check: file_content
+  parameters:
+    path: /run/field-ready
+    text: ready
+  persistent: true
+  id: Q25.3

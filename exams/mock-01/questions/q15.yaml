@@ -1,0 +1,37 @@
+id: Q15
+title: Update the offline Flatpak tools
+topic: Software
+server: servera
+points: 10
+description: An original lightweight Flatpak runtime and two local apps are stored in /opt/field/flatpaks.
+  Manage the system installation.
+hint: Inspect remote URLs and each application origin.
+subtasks:
+- description: Register field-apps as a system remote for file:///opt/field/flatpaks. This
+    local teaching repository is unsigned.
+  points: 3
+  check: flatpak_remote
+  parameters:
+    args:
+    - field-apps
+    expected: file:///opt/field/flatpaks
+  persistent: true
+  id: Q15.1
+- description: Install local.field.Brief from field-apps for all users.
+  points: 4
+  check: flatpak_origin
+  parameters:
+    args:
+    - local.field.Brief
+    expected: field-apps
+  persistent: true
+  id: Q15.2
+- description: Remove the system installation of local.field.Legacy.
+  points: 3
+  check: flatpak_state
+  parameters:
+    args:
+    - local.field.Legacy
+    expected: absent
+  persistent: true
+  id: Q15.3

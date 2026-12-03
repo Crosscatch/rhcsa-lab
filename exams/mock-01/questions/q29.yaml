@@ -1,0 +1,47 @@
+id: Q29
+title: Add a test network profile
+topic: Networking
+server: servera
+points: 10
+description: Use a NetworkManager dummy interface named labtest0. Keep the examination interface
+  and its addressing available.
+hint: Inspect runtime addresses and the profile after reboot.
+subtasks:
+- description: Set persistent IPv4 addresses 192.0.2.41/24 and 192.0.2.42/24 on labtest0.
+  points: 3
+  check: nm_ipv4_pair
+  parameters:
+    args:
+    - labtest0
+    expected: configured
+  persistent: true
+  id: Q29.1
+- description: Set persistent IPv6 address 2001:db8:41::1/64 on labtest0.
+  points: 2
+  check: nm_address
+  parameters:
+    args:
+    - labtest0
+    - 2001:db8:41::1/64
+    expected: present
+  persistent: true
+  id: Q29.2
+- description: Give the dummy profile DNS server 192.0.2.53.
+  points: 2
+  check: nm_dns
+  parameters:
+    args:
+    - labtest0
+    - 192.0.2.53
+    expected: 192.0.2.53
+  persistent: true
+  id: Q29.3
+- description: Resolve archive.field.test locally to 192.0.2.77.
+  points: 3
+  check: resolve
+  parameters:
+    args:
+    - archive.field.test
+    expected: 192.0.2.77
+  persistent: true
+  id: Q29.4

@@ -1,0 +1,16 @@
+import {test,expect} from '@playwright/test'
+test('session login, exam navigation and server-persisted manual marks',async({page})=>{
+ await page.goto('/#token='+process.env.RHCSA_BROWSER_TOKEN)
+ await expect(page.getByRole('heading',{name:'Exam dashboard'})).toBeVisible()
+ await page.getByRole('button',{name:'Resume exam'}).click()
+ await expect(page.getByRole('heading',{name:'Onboard the field analyst'})).toBeVisible()
+ await page.getByRole('button',{name:'Mark completed',exact:true}).click()
+ await expect(page.getByRole('button',{name:'Marked completed'})).toHaveAttribute('aria-pressed','true')
+ await page.reload()
+ await expect(page.getByRole('button',{name:'Marked completed'})).toBeVisible()
+ await page.getByRole('button',{name:'Q20',exact:true}).click()
+ await expect(page.getByRole('heading',{name:'Provision the records volume'})).toBeVisible()
+ await expect(page.getByRole('button',{name:'Show solution'})).toHaveCount(0)
+ await page.getByRole('button',{name:'Flag for review'}).click()
+ await expect(page.getByRole('button',{name:'Flagged',exact:true})).toBeVisible()
+})

@@ -1,0 +1,43 @@
+id: Q30
+title: Apply the boot and firewall policy
+topic: Firewall and boot
+server: serverb
+points: 10
+description: ServerB must accept two internal service rules and apply a new lab identification
+  parameter on its default kernel.
+hint: Compare runtime and permanent rules; inspect the boot entry and subsequent kernel command
+  line.
+subtasks:
+- description: Allow the https service in the public zone now and permanently.
+  points: 3
+  check: firewall_rule
+  parameters:
+    args:
+    - public
+    - service
+    - https
+    expected: permitted
+  persistent: true
+  id: Q30.1
+- description: Allow 19443/tcp in the public zone now and permanently.
+  points: 3
+  check: firewall_rule
+  parameters:
+    args:
+    - public
+    - port
+    - 19443/tcp
+    expected: permitted
+  persistent: true
+  id: Q30.2
+- description: Add fieldlab.audit=1 to the default kernel entry and ensure the running kernel
+    receives it at the next boot.
+  points: 4
+  check: boot_config
+  parameters:
+    args:
+    - fieldlab.audit=1
+    expected: active
+  persistent: true
+  post_check: kernel_flag
+  id: Q30.3

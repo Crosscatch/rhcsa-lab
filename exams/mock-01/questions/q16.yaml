@@ -1,0 +1,35 @@
+id: Q16
+title: Record and restore security contexts
+topic: SELinux
+server: serverb
+points: 10
+description: ServerB is a controlled diagnostic host. Its policy must remain loaded while
+  running permissively. Keep evidence of the SSH daemon context.
+hint: Inspect the live process label and compare the configuration file with its default label.
+subtasks:
+- description: Use permissive mode now and after boot on ServerB.
+  points: 3
+  check: enforcing
+  parameters:
+    args: []
+    expected: Permissive
+  persistent: true
+  id: Q16.1
+- description: Save the current sshd process security context alone to /var/tmp/ssh-context.
+  points: 3
+  check: saved_context
+  parameters:
+    args:
+    - sshd
+    - /var/tmp/ssh-context
+    expected: matches
+  persistent: true
+  id: Q16.2
+- description: Create /etc/field.conf and apply the normal etc_t file context.
+  points: 4
+  check: selinux_context
+  parameters:
+    path: /etc/field.conf
+    label: etc_t
+  persistent: true
+  id: Q16.3

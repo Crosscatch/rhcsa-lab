@@ -1,0 +1,32 @@
+id: Q13
+title: Summarize the supplied files
+topic: Scripting
+server: servera
+points: 10
+description: Write an executable Bash loop that processes each input file using its line count.
+  Use the arguments in their original order.
+hint: Check the return status for missing inputs and test multiple files.
+subtasks:
+- description: For every readable regular-file argument print its basename, a space and its
+    newline count. With no arguments, produce no output and succeed.
+  points: 6
+  check: script_cases
+  parameters:
+    args:
+    - /usr/local/bin/field-count
+    - '[[[], 0, "", ""], [["/opt/field/source/routes.csv", "/opt/field/source/areas.txt"],
+      0, "routes.csv 2\nareas.txt 2\n", ""]]'
+    expected: all cases passed
+  persistent: false
+  id: Q13.1
+- description: For each missing argument print missing followed by a space and its full argument
+    on stderr. Continue processing. Exit 1 if any input was missing.
+  points: 4
+  check: script_cases
+  parameters:
+    args:
+    - /usr/local/bin/field-count
+    - '[[["/no-field", "/opt/field/source/areas.txt"], 1, "areas.txt 2\n", "missing /no-field\n"]]'
+    expected: all cases passed
+  persistent: false
+  id: Q13.2

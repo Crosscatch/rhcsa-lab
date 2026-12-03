@@ -1,0 +1,29 @@
+id: Q07
+title: Deliver the route manifest
+topic: Remote access
+server: serverb
+points: 10
+description: Send the supplied route manifest securely from ServerA to the existing incoming
+  directory on ServerB.
+hint: Compare file contents and inspect the receiving account permissions.
+subtasks:
+- description: Transfer /opt/field/source/routes.csv from ServerA to /srv/incoming/routes.csv
+    on ServerB with its contents intact.
+  points: 6
+  check: file_content
+  parameters:
+    path: /srv/incoming/routes.csv
+    text: 'route=A1
+
+      route=B2'
+  persistent: true
+  id: Q07.1
+- description: Set the received manifest to courier:courier with mode 0640.
+  points: 4
+  check: file_metadata
+  parameters:
+    args:
+    - /srv/incoming/routes.csv
+    expected: courier courier 640
+  persistent: true
+  id: Q07.2

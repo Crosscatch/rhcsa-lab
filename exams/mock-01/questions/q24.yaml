@@ -1,0 +1,33 @@
+id: Q24
+title: Automount regional maps
+topic: Network filesystems
+server: servera
+points: 10
+description: ServerB already exports /srv/maps read-only. Give ServerA a demand-mounted maps
+  directory independent of the briefing share.
+hint: Access a file under the maps key to trigger the mount.
+subtasks:
+- description: Enable and start autofs on ServerA.
+  points: 4
+  check: unit_state
+  parameters:
+    args:
+    - autofs
+    expected: 'active
+
+      enabled'
+  persistent: true
+  id: Q24.1
+- description: Set up an indirect map rooted at /fieldnet. Accessing /fieldnet/maps must mount
+    ServerB:/srv/maps and read region containing west-7.
+  points: 6
+  check: autofs_read
+  parameters:
+    args:
+    - /fieldnet/maps
+    - /srv/maps
+    expected: 'west-7
+
+      mounted'
+  persistent: true
+  id: Q24.2

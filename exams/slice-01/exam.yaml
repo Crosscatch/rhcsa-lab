@@ -1,0 +1,15 @@
+id: slice-01
+title: Systems administration lab
+description: Five practical tasks on a pair of RHEL 10 systems.
+difficulty: Intermediate
+duration_minutes: 180
+total_points: 50
+passing_threshold: 35
+initial_environment: Fresh RHEL 10 base installations with blank additional disks,
+  static IPv4 and local host resolution.
+questions:
+- q01.yaml
+- q03.yaml
+- q20.yaml
+- q16.yaml
+- q23.yaml

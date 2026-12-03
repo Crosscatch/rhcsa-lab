@@ -1,0 +1,35 @@
+id: Q01
+title: Onboard the field analyst
+topic: Identity
+server: servera
+description: A new field analyst needs a stable identity for file exchanges between
+  systems.
+hint: Check the numeric IDs as well as account names.
+points: 10
+subtasks:
+- id: Q01.1
+  description: Create the dispatch group with GID 4200.
+  points: 3
+  check: group
+  parameters:
+    group: dispatch
+    gid: 4200
+  persistent: true
+- id: Q01.2
+  description: Create analyst with UID 4210, home /home/analyst and login shell /bin/bash.
+  points: 4
+  check: account
+  parameters:
+    user: analyst
+    uid: 4210
+    home: /home/analyst
+    shell: /bin/bash
+  persistent: true
+- id: Q01.3
+  description: Give analyst membership in dispatch.
+  points: 3
+  check: membership
+  parameters:
+    user: analyst
+    group: dispatch
+  persistent: true

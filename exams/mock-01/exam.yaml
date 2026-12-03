@@ -1,0 +1,42 @@
+id: mock-01
+title: Field operations mock exam
+description: Administer a pair of offline RHEL 10 systems for a field dispatch office.
+difficulty: Exam preparation
+duration_minutes: 180
+total_points: 300
+passing_threshold: 210
+initial_environment: Two RHEL 10 guests with offline RPM and Flatpak repositories,
+  test accounts, dispatch files, internal time and NFS services, and a retained XFS
+  logical volume on ServerB.
+setup: true
+questions:
+- q01.yaml
+- q02.yaml
+- q03.yaml
+- q04.yaml
+- q05.yaml
+- q06.yaml
+- q07.yaml
+- q08.yaml
+- q09.yaml
+- q10.yaml
+- q11.yaml
+- q12.yaml
+- q13.yaml
+- q14.yaml
+- q15.yaml
+- q16.yaml
+- q17.yaml
+- q18.yaml
+- q19.yaml
+- q20.yaml
+- q21.yaml
+- q22.yaml
+- q23.yaml
+- q24.yaml
+- q25.yaml
+- q26.yaml
+- q27.yaml
+- q28.yaml
+- q29.yaml
+- q30.yaml

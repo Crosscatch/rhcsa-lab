@@ -1,0 +1,27 @@
+id: Q16
+title: Label the incident bulletin
+topic: SELinux
+server: servera
+description: A web publisher will serve a bulletin from a nonstandard directory. Prepare
+  the SELinux label for the bulletin.
+hint: Inspect the current label and the default label independently.
+points: 10
+subtasks:
+- id: Q16.1
+  description: Create /srv/incident/bulletin and apply the httpd_sys_content_t file
+    type.
+  points: 5
+  check: selinux_context
+  parameters:
+    path: /srv/incident/bulletin
+    label: httpd_sys_content_t
+  persistent: true
+- id: Q16.2
+  description: Configure a persistent default file context so relabeling /srv/incident/bulletin
+    restores httpd_sys_content_t.
+  points: 5
+  check: selinux_default
+  parameters:
+    path: /srv/incident/bulletin
+    label: httpd_sys_content_t
+  persistent: true

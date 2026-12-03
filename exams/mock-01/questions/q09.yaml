@@ -1,0 +1,40 @@
+id: Q09
+title: Separate the batch streams
+topic: Text processing
+server: servera
+points: 10
+description: Run the supplied field-feed program. The dispatcher needs the rejected record
+  and cargo quantities as separate artifacts.
+hint: Preserve the existing history line when appending.
+subtasks:
+- description: Save stdout unchanged to /var/tmp/cargo.out.
+  points: 3
+  check: file_content
+  parameters:
+    path: /var/tmp/cargo.out
+    text: 'cargo 14
+
+      cargo 26'
+  persistent: true
+  id: Q09.1
+- description: Save stderr unchanged to /var/tmp/cargo.err.
+  points: 3
+  check: file_content
+  parameters:
+    path: /var/tmp/cargo.err
+    text: reject 9
+  persistent: true
+  id: Q09.2
+- description: Append the two cargo quantities, one per line, to /opt/field/catalog/history,
+    retaining its baseline line.
+  points: 4
+  check: file_content
+  parameters:
+    path: /opt/field/catalog/history
+    text: 'baseline
+
+      14
+
+      26'
+  persistent: true
+  id: Q09.3

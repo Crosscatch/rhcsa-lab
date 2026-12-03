@@ -1,0 +1,43 @@
+id: Q23
+title: Distribute the field briefing
+topic: Network filesystems
+server: serverb
+description: ServerB publishes a read-only NFS briefing to clients on the lab subnet.
+  ServerA must retrieve it after each boot.
+hint: Check the client's mount source and read the file on the client.
+points: 10
+subtasks:
+- id: Q23.1
+  description: On ServerB export /srv/briefing read-only to the configured lab subnet
+    with root squashing. Enable the NFS service and permit client access.
+  points: 4
+  check: nfs_export
+  parameters:
+    path: /srv/briefing
+    options:
+    - ro
+    - root_squash
+  persistent: true
+- id: Q23.2
+  description: On ServerA persistently mount serverb.lab.local:/srv/briefing at /mnt/briefing
+    using NFS.
+  points: 3
+  check: mount
+  parameters:
+    path: /mnt/briefing
+    fstype: nfs
+    source: serverb.lab.local:/srv/briefing
+  persistent: true
+  server: servera
+- id: Q23.3
+  description: Publish notice.txt containing exactly Field briefing ready and make
+    it readable through the mounted NFS share on ServerA.
+  points: 3
+  check: file_content
+  parameters:
+    path: /mnt/briefing/notice.txt
+    text: Field briefing ready
+  persistent: true
+  server: servera
+  dependencies:
+  - Q23.2

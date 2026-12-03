@@ -1,0 +1,36 @@
+id: Q26
+title: Schedule the collection jobs
+topic: Automation
+server: servera
+points: 10
+description: The collector needs one recurring cron entry, one queued one-time job and a recurring
+  systemd timer. Use the specified service names.
+hint: Verify the actual job payload and both units associated with the timer.
+subtasks:
+- description: Schedule root to execute /usr/bin/touch /var/tmp/field-cron every minute.
+  points: 3
+  check: cron_line
+  parameters:
+    args:
+    - /usr/bin/touch /var/tmp/field-cron
+    expected: scheduled
+  persistent: true
+  id: Q26.1
+- description: Schedule an at job for tomorrow to run /usr/bin/touch /var/tmp/field-once.
+  points: 3
+  check: at_job
+  parameters:
+    args:
+    - /usr/bin/touch /var/tmp/field-once
+    expected: queued
+  persistent: false
+  id: Q26.2
+- description: Enable and start field-pulse.timer with an hourly calendar trigger for field-pulse.service;
+    have the service touch /var/tmp/field-pulse.
+  points: 4
+  check: pulse_schedule
+  parameters:
+    args: []
+    expected: scheduled
+  persistent: true
+  id: Q26.3
